@@ -7,6 +7,10 @@ implement OGDP is here, and nothing in it defers to another document or another 
 continuous streams — between devices and the engines that use them. It carries identity, addressing,
 ordering and bytes. It does not carry meaning.
 
+OGDP was initially developed as part of [OpZone](https://www.OpZoneAirsoft.com), where the need for a general-purpose, transport-independent device communication protocol emerged.
+
+Although originating from OpZone's development, OGDP is intended as an independent open protocol, available for adoption, implementation and contribution by developers and manufacturers without affiliation to OpZone.
+
 ---
 
 ## 1. Principles
