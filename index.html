@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OGDP - A common language for connected devices</title>
+  <meta name="description" content="An open protocol for communication between devices and systems, designed to enable interoperability without requiring devices to know one another's implementation.">
+  <meta name="theme-color" content="#0f1e32">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://www.ogdp.org/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230f1e32'/%3E%3Cg%20transform='translate(4%204)'%20fill='none'%20stroke='%2366cdf6'%20stroke-linecap='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='8.5'%20stroke-width='1.6'/%3E%3Cpath%20d='M12%2012V3.5m0%208.5%207.36%204.25M12%2012l-7.36%204.25'%20stroke-width='1.4'%20opacity='.7'/%3E%3Ccircle%20cx='12'%20cy='3.5'%20r='2.1'%20fill='%230f1e32'%20stroke-width='1.6'/%3E%3Ccircle%20cx='19.36'%20cy='16.25'%20r='2.1'%20fill='%230f1e32'%20stroke-width='1.6'/%3E%3Ccircle%20cx='4.64'%20cy='16.25'%20r='2.1'%20fill='%230f1e32'%20stroke-width='1.6'/%3E%3C/g%3E%3Ccircle%20cx='16'%20cy='16'%20r='2.2'%20fill='%2366cdf6'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OGDP">
+  <meta property="og:title" content="OGDP - A common language for connected devices">
+  <meta property="og:description" content="An open protocol for communication between devices and systems, designed to enable interoperability without requiring devices to know one another's implementation.">
+  <meta property="og:url" content="https://www.ogdp.org/">
+  <meta property="og:image" content="https://www.ogdp.org/OGDP_Infographic_1.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Diagram of the OGDP frame: a fixed 23-byte header followed by a variable-length payload, the 48-bit address fields, and transport examples.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OGDP - A common language for connected devices">
+  <meta name="twitter:description" content="An open protocol for communication between devices and systems, designed to enable interoperability without requiring devices to know one another's implementation.">
+  <meta name="twitter:image" content="https://www.ogdp.org/OGDP_Infographic_1.png">
+  <style>
+    /* ---------- Foundations ---------- */
+    :root {
+      color-scheme: dark;
+      --bg: #06090f;
+      --text: #e6edf5;
+      --text-strong: #f4f8fc;
+      --muted: #9fb0c3;
+      --muted-soft: #8699ad;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.17);
+      --accent: #66cdf6;
+      --green: #6ee7a0;
+      --green-dot: #4ade80;
+      --focus: #8fd6ff;
+      --pad: 24px;
+      --wrap: 908px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SF Mono", "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, p, ul, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; }
+    svg { display: block; }
+
+    ::selection { background: rgba(102, 205, 246, 0.32); color: #ffffff; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: var(--pad);
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: 14px;
+      z-index: 20;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      background: #1d3a59;
+      color: #f5f9fd;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.5;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .skip-link:focus {
+      width: auto;
+      height: auto;
+      padding: 11px 16px;
+      overflow: visible;
+      clip-path: none;
+      border: 1px solid rgba(132, 198, 250, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ---------- Hero band (header + hero) ---------- */
+    .hero-band {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(58% 88% at 88% -18%, rgba(88, 170, 255, 0.2) 0%, rgba(88, 170, 255, 0) 70%),
+        radial-gradient(46% 72% at 0% 0%, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0) 70%),
+        linear-gradient(180deg, #101f34 0%, #0d1a2d 55%, #0a1526 100%);
+    }
+
+    .hero-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(150, 198, 255, 0.24) 1px, transparent 1.4px);
+      background-size: 26px 26px;
+      opacity: 0.45;
+      -webkit-mask-image: radial-gradient(58% 82% at 82% 0%, #000 0%, transparent 72%);
+      mask-image: radial-gradient(58% 82% at 82% 0%, #000 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      padding-top: 26px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 8px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      color: var(--text-strong);
+    }
+
+    .brand-sub {
+      margin-top: 1px;
+      font-size: 0.765rem;
+      font-weight: 450;
+      letter-spacing: 0.004em;
+      color: #a3b5c9;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .site-nav a {
+      padding: 5px 1px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #c5d3e2;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+      transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
+    }
+
+    .site-nav a:hover {
+      color: #ffffff;
+      text-decoration-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .site-nav .sep {
+      flex: none;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .hero {
+      padding-top: clamp(58px, 8.6vw, 96px);
+      padding-bottom: clamp(64px, 9.4vw, 104px);
+    }
+
+    .hero h1 {
+      max-width: 15em;
+      font-size: clamp(2rem, 5.2vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.09;
+      letter-spacing: -0.028em;
+      color: var(--text-strong);
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      max-width: 40rem;
+      margin-top: 22px;
+      font-size: clamp(1rem, 0.35vw + 0.92rem, 1.115rem);
+      line-height: 1.68;
+      color: #b4c3d4;
+      text-wrap: pretty;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .pill--review {
+      padding-left: 11px;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(74, 222, 128, 0.3);
+    }
+
+    .pill--review .dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-dot);
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
+    }
+
+    .pill--draft {
+      padding-block: 5px;
+      color: #cdd9e6;
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(255, 255, 255, 0.13);
+      font-family: var(--font-mono);
+      font-size: 0.775rem;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 10px 19px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 0.945rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.002em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .btn .arrow {
+      display: inline-block;
+      font-weight: 500;
+      transition: transform 0.18s var(--ease);
+    }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .btn--primary {
+      color: #f6fafe;
+      background: #244463;
+      border-color: rgba(134, 200, 250, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .btn--primary:hover {
+      background: #2c5279;
+      border-color: rgba(152, 220, 255, 0.6);
+    }
+
+    .btn--secondary {
+      color: #dbe5f0;
+      background: #17273d;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn--secondary:hover {
+      color: #ffffff;
+      background: #1e3250;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+      padding-block: clamp(54px, 7.4vw, 80px);
+      border-top: 1px solid var(--line);
+    }
+
+    .section h2 {
+      font-size: clamp(1.4rem, 0.55vw + 1.26rem, 1.6rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.018em;
+      color: #f1f5fa;
+      text-wrap: balance;
+    }
+
+    .section-intro {
+      max-width: 43rem;
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* ---------- Features ---------- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 44px;
+      margin-top: 42px;
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+      color: #cbd8e6;
+      transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .feature-icon svg { width: 23px; height: 23px; }
+
+    .feature:hover .feature-icon {
+      border-color: rgba(102, 205, 246, 0.36);
+      color: #e4f3fd;
+    }
+
+    .feature h3 {
+      margin-top: 16px;
+      font-size: 1.055rem;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.006em;
+      color: #eef3f9;
+    }
+
+    .feature p {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* ---------- Infographics ---------- */
+    .figures {
+      display: grid;
+      gap: 40px;
+      margin-top: 34px;
+    }
+
+    .figure-link {
+      display: block;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: #0b1320;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .figure-link:hover {
+      border-color: rgba(102, 205, 246, 0.45);
+      box-shadow: 0 0 0 1px rgba(102, 205, 246, 0.14), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+    }
+
+    .figure-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .figure-link:hover img { transform: scale(1.012); }
+
+    .figure-cap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 16px;
+      padding-inline: 2px;
+    }
+
+    .figure-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2px 20px;
+    }
+
+    .figure-title {
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.4;
+      letter-spacing: -0.004em;
+      color: #eef3f9;
+    }
+
+    .figure-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .figure-open {
+      flex: none;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.815rem;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      color: #86a2bc;
+      transition: color 0.18s var(--ease);
+    }
+
+    .figure-open svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.18s var(--ease);
+    }
+
+    .figure-link:hover ~ .figure-cap .figure-open { color: #e2f2fd; }
+    .figure-link:hover ~ .figure-cap .figure-open svg { transform: translate(2px, -2px); }
+
+    /* ---------- Specifications ---------- */
+    .spec-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .spec-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 17px 20px 17px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.022);
+      text-decoration: none;
+      color: inherit;
+      transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .spec-link:hover {
+      background: rgba(255, 255, 255, 0.048);
+      border-color: var(--line-strong);
+    }
+
+    .spec-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd8e6;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .spec-icon svg { width: 23px; height: 23px; }
+
+    .spec-link:hover .spec-icon {
+      border-color: rgba(102, 205, 246, 0.36);
+      color: #e4f3fd;
+    }
+
+    .spec-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.004em;
+      color: #eef3f9;
+    }
+
+    .spec-sub {
+      font-size: 0.895rem;
+      line-height: 1.5;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .spec-arrow {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-left: 4px;
+      color: #7e93a9;
+      transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .spec-link:hover .spec-arrow {
+      color: #e8f4fd;
+      transform: translate(2px, -2px);
+    }
+
+    /* ---------- Call to action ---------- */
+    .cta {
+      padding-bottom: clamp(62px, 8vw, 90px);
+      text-align: center;
+      background: radial-gradient(62% 88% at 50% 100%, rgba(88, 170, 255, 0.06) 0%, rgba(88, 170, 255, 0) 74%);
+    }
+
+    .cta-inner {
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+
+    .cta-lead {
+      margin-top: 16px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #a9b9cb;
+      text-wrap: pretty;
+    }
+
+    .cta-note {
+      margin-top: 22px;
+      font-size: 0.845rem;
+      line-height: 1.6;
+      color: var(--muted-soft);
+      text-wrap: pretty;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      padding-block: 26px 34px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .site-footer p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      letter-spacing: 0.005em;
+      color: var(--muted-soft);
+    }
+
+    .site-footer a {
+      color: inherit;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(134, 153, 173, 0.45);
+      text-underline-offset: 3px;
+      transition: color 0.18s var(--ease), text-decoration-color 0.18s var(--ease);
+    }
+
+    .site-footer a:hover {
+      color: #dbe5f0;
+      text-decoration-color: rgba(219, 229, 240, 0.6);
+    }
+
+    /* ---------- Motion preferences ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .figure-link:hover img,
+      .figure-link:hover ~ .figure-cap .figure-open svg { transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 640px) {
+      .features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        margin-top: 34px;
+      }
+      .spec-link { gap: 14px; padding: 15px 15px 15px 14px; }
+      .spec-icon { width: 40px; height: 40px; }
+      .spec-icon svg { width: 22px; height: 22px; }
+      .spec-arrow { width: 17px; height: 17px; margin-left: 0; }
+      .figures { gap: 32px; margin-top: 28px; }
+      .figure-cap { margin-top: 14px; }
+      .figure-head { gap: 4px 14px; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --pad: 20px; }
+      .site-header { padding-top: 20px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .brand-sub { font-size: 0.735rem; }
+      .site-nav { gap: 11px; }
+      .site-nav a { font-size: 0.885rem; }
+      .hero-lead { margin-top: 18px; }
+      .pills { margin-top: 24px; }
+      .hero-actions { margin-top: 26px; }
+      .btn { min-height: 44px; padding: 10px 16px; font-size: 0.92rem; }
+      .feature-icon, .spec-icon { width: 40px; height: 40px; }
+      .feature h3 { margin-top: 14px; }
+      .figure-link { border-radius: 10px; }
+      .figure-desc { font-size: 0.89rem; }
+      .figure-open { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="hero-band">
+    <header class="wrap site-header">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ogdp-mark-gradient" x1="3.5" y1="2.5" x2="21" y2="21.5" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#96e3fd"/>
+              <stop offset="1" stop-color="#3f9dea"/>
+            </linearGradient>
+            <mask id="ogdp-mark-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+              <rect width="24" height="24" fill="#ffffff"/>
+              <circle cx="12" cy="3.5" r="2.1" fill="#000000"/>
+              <circle cx="19.36" cy="16.25" r="2.1" fill="#000000"/>
+              <circle cx="4.64" cy="16.25" r="2.1" fill="#000000"/>
+            </mask>
+          </defs>
+          <g mask="url(#ogdp-mark-cutouts)">
+            <circle cx="12" cy="12" r="8.5" stroke="url(#ogdp-mark-gradient)" stroke-width="1.5" opacity="0.9"/>
+            <path d="M12 12V3.5M12 12l7.36 4.25M12 12 4.64 16.25" stroke="url(#ogdp-mark-gradient)" stroke-width="1.3" opacity="0.62"/>
+          </g>
+          <circle cx="12" cy="3.5" r="2.1" stroke="url(#ogdp-mark-gradient)" stroke-width="1.5"/>
+          <circle cx="19.36" cy="16.25" r="2.1" stroke="url(#ogdp-mark-gradient)" stroke-width="1.5"/>
+          <circle cx="4.64" cy="16.25" r="2.1" stroke="url(#ogdp-mark-gradient)" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="2.1" fill="url(#ogdp-mark-gradient)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">OGDP</span>
+          <span class="brand-sub">Open General Device Protocol</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#specifications">Specifications</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="https://github.com/ogdp-protocol/ogdp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">A common language for connected devices.</h1>
+      <p class="hero-lead">An open protocol for communication between devices and systems, designed to enable interoperability without requiring devices to know one another's implementation.</p>
+
+      <div class="pills">
+        <span class="pill pill--review"><span class="dot" aria-hidden="true"></span>Open for Technical Review</span>
+        <span class="pill pill--draft">Draft 0.5</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="https://github.com/ogdp-protocol/ogdp/blob/main/draft-ogdp-protocol-0.1.md" target="_blank" rel="noopener noreferrer">Read the specification <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--secondary" href="https://github.com/ogdp-protocol/ogdp" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </div>
+
+  <main id="main">
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">Designed for interoperability.</h2>
+        <p class="section-intro">OGDP establishes a common framework for devices and systems to exchange information and interact through defined capabilities, addressing and data structures.</p>
+
+        <ul class="features">
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 12h18"/>
+                <path d="M7.5 12V8.2M12 12v3.8M16.5 12V8.2"/>
+                <circle cx="7.5" cy="6.3" r="1.9"/>
+                <circle cx="12" cy="17.7" r="1.9"/>
+                <circle cx="16.5" cy="6.3" r="1.9"/>
+              </svg>
+            </span>
+            <h3>Transport independent</h3>
+            <p>Designed to operate independently of the underlying communication transport.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 7.4A1.4 1.4 0 0 1 6.4 6h3a2.4 2.4 0 1 1 5.2 0h3A1.4 1.4 0 0 1 19 7.4v1.5a2.45 2.45 0 0 0 0 4.9v4.8a1.4 1.4 0 0 1-1.4 1.4H6.4A1.4 1.4 0 0 1 5 18.6Z"/>
+              </svg>
+            </span>
+            <h3>Extensible</h3>
+            <p>Devices declare capabilities without requiring universal knowledge of every implementation.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3.5 5h5.1a3.6 3.6 0 0 1 3.4 2.3v13.2a3.3 3.3 0 0 0-2.9-1.7H3.5Z"/>
+                <path d="M20.5 5h-5.1a3.6 3.6 0 0 0-3.4 2.3v13.2a3.3 3.3 0 0 1 2.9-1.7h5.6Z"/>
+              </svg>
+            </span>
+            <h3>Open specification</h3>
+            <p>Documentation available for manufacturers and developers.</p>
+          </li>
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="6.5" cy="5.6" r="2.3"/>
+                <circle cx="6.5" cy="18.4" r="2.3"/>
+                <circle cx="17.5" cy="7" r="2.3"/>
+                <path d="M6.5 7.9v8.2"/>
+                <path d="M17.5 9.3c0 4.9-3.6 7.1-11 7.1"/>
+              </svg>
+            </span>
+            <h3>Community review</h3>
+            <p>Development and technical discussion take place openly.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <h2 id="overview-title">A simple overview</h2>
+        <p class="section-intro">The following diagrams summarise how OGDP frames, capabilities and messages fit together.</p>
+
+        <div class="figures">
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Anatomy of an OGDP Frame infographic full size (opens in a new tab)" title="Open the Anatomy of an OGDP Frame infographic full size">
+              <img src="OGDP_Infographic_1.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: Anatomy of an OGDP Frame - a fixed 23-byte header, 48-bit address fields, and how a frame travels over each transport binding.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">Anatomy of an OGDP Frame</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">The fixed 23-byte header, 48-bit address fields and how the frame travels over each transport binding.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_2.png" target="_blank" rel="noopener noreferrer" aria-label="Open the How Message IDs and Capabilities Work Together infographic full size (opens in a new tab)" title="Open the How Message IDs and Capabilities Work Together infographic full size">
+              <img src="OGDP_Infographic_2.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: How Message IDs and capabilities work together - boot and capability announcement, a data frame, request/response correlation and the manufacturer's spec list.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">How Message IDs and Capabilities Work Together</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">From boot and capability announcement to data frames, request/response correlation and the manufacturer's spec list.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="specifications" aria-labelledby="specifications-title">
+      <div class="wrap">
+        <h2 id="specifications-title">Explore the specifications</h2>
+
+        <ul class="spec-list">
+          <li>
+            <a class="spec-link" href="https://github.com/ogdp-protocol/ogdp/blob/main/draft-ogdp-protocol-0.1.md" target="_blank" rel="noopener noreferrer" title="Opens on GitHub in a new tab">
+              <span class="spec-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M13.8 3.5H7.2A1.7 1.7 0 0 0 5.5 5.2v13.6a1.7 1.7 0 0 0 1.7 1.7h9.6a1.7 1.7 0 0 0 1.7-1.7V8.1Z"/>
+                  <path d="M13.8 3.5v3.1a1.5 1.5 0 0 0 1.5 1.5h3.2"/>
+                  <path d="M8.8 12.6h6.4M8.8 16.2h6.4"/>
+                </svg>
+              </span>
+              <span class="spec-text">
+                <span class="spec-title">Protocol Specification</span>
+                <span class="spec-sub">Frame structure, addressing and communication.</span>
+              </span>
+              <svg class="spec-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7.5 16.5 16.5 7.5"/>
+                <path d="M9 7.5h7.5V15"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="spec-link" href="https://github.com/ogdp-protocol/ogdp/blob/main/Man-Spec/README.md" target="_blank" rel="noopener noreferrer" title="Opens on GitHub in a new tab">
+              <span class="spec-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3.8 6.6h9.1M17.2 6.6h3M3.8 12h3.1M11.2 12h9M3.8 17.4h9.8M17.9 17.4h2.3"/>
+                  <circle cx="15.1" cy="6.6" r="2.1"/>
+                  <circle cx="9.1" cy="12" r="2.1"/>
+                  <circle cx="15.8" cy="17.4" r="2.1"/>
+                </svg>
+              </span>
+              <span class="spec-text">
+                <span class="spec-title">Manufacturer Specification</span>
+                <span class="spec-sub">Device definitions, capabilities and implementation guidance.</span>
+              </span>
+              <svg class="spec-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7.5 16.5 16.5 7.5"/>
+                <path d="M9 7.5h7.5V15"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-inner">
+          <h2 id="cta-title">Help shape the protocol.</h2>
+          <p class="cta-lead">OGDP is currently open for technical review. Manufacturers, engineers and developers are invited to examine the specifications, experiment with implementations and contribute feedback.</p>
+          <p class="cta-note">An independently maintained open protocol, originating from practical development through <a href="https://www.OpZoneAirsoft.com" target="_blank" rel="noopener noreferrer">OpZone</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>OGDP &middot; Open General Device Protocol &middot; <a href="https://github.com/ogdp-protocol/ogdp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" title="Creative Commons Attribution 4.0 International license on GitHub">CC BY 4.0</a></p>
+    </div>
+  </footer>
+</body>
+</html>
