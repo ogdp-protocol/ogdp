@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Propose a change or addition to OGDP here: a clarification, a compatible addition, an incompatible change, or a tooling and schema change. Describe the problem first, then the proposal.
+        Propose a change or addition to OGDP here: a clarification, a compatible addition, an incompatible change, or a tooling and schema change. Describe the problem first, then the proposal. Ground the proposal in the protocol's design principles - semantics live outside the protocol in the spec list, the header is fixed and the types are simple, the protocol is transport-independent, and no device depends on a registry at runtime - and say why a principle should yield if the proposal works against one.
 
         Early ideas and open questions belong in [Discussions](https://github.com/ogdp-protocol/ogdp/discussions).
 
@@ -14,7 +14,7 @@ body:
     id: problem
     attributes:
       label: What problem it solves
-      description: What you are trying to do, and where the protocol or documentation falls short today.
+      description: What you are trying to do, where the protocol or documentation falls short today, and the constraints that shape the use case.
     validations:
       required: true
 
@@ -22,7 +22,7 @@ body:
     id: proposal
     attributes:
       label: What you propose
-      description: The new behaviour or addition, naming the sections, message types, capability identifiers or other parts it would affect, if known.
+      description: The new behaviour or addition, naming the sections, message types, capability identifiers, registry rules or other parts it would affect, if known.
     validations:
       required: true
 
@@ -30,7 +30,7 @@ body:
     id: change_type
     attributes:
       label: Kind of change
-      description: "Compatible additions - a new capability, a new use of a capability range, a new extended message type - keep the version field unchanged. An incompatible change needs a new protocol version."
+      description: "Compatible additions - a new capability, a new use of a capability range, a new extended message type - keep the version field unchanged. An incompatible change takes a new protocol name on the bindings rather than a higher version number."
       options:
         - Clarification or documentation change
         - Compatible addition to the protocol
@@ -78,6 +78,6 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: I have searched the existing issues and discussions for a similar proposal
+        - label: I have searched the existing issues, pull requests and discussions for a similar proposal
           required: true
         - label: I am willing to help draft the specification text or implement the change

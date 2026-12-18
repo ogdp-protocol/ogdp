@@ -1,12 +1,14 @@
 name: Bug report
-description: A defect in the OGDP specification, its supporting documents, schemas, tools or website.
+description: A defect in the OGDP specification or its supporting material, or a problem with an implementation.
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        This form is for defects in the OGDP specification and its supporting material: something the draft states wrongly or that can be read two ways, a contradiction between sections, a schema that rejects a valid example, a broken link or a tool that misbehaves.
+        This form covers defects in the OGDP specification and its supporting material, and problems with an implementation of the protocol. A defect may be something the draft states wrongly or that can be read two ways, a contradiction between sections, a schema that rejects a valid example, a broken link or a tool that misbehaves. For an implementation, say what happened, what you expected, and whether you believe it follows the published specification.
+
+        Do not open a public issue for a security vulnerability. Contact the maintainers privately first, and publish only what has been agreed - see [CONTRIBUTING.md](https://github.com/ogdp-protocol/ogdp/blob/main/CONTRIBUTING.md). Whatever you post, redact secrets, keys, credentials and personal data from traces and logs first.
 
         Questions and early ideas belong in [Discussions](https://github.com/ogdp-protocol/ogdp/discussions).
 
@@ -14,13 +16,14 @@ body:
     id: document
     attributes:
       label: Which part
-      description: Document, folder or page the problem is in.
+      description: Document, file or page the problem is in, or the implementation involved.
       options:
         - Protocol draft (draft-ogdp-protocol-0.1.md)
         - Overview (README.md)
         - Manufacturer guide (Man-Spec/README.md)
         - Schemas and tools (Man-Spec/schema and Man-Spec/tools)
         - Website (index.html)
+        - Implementation (a device, engine, binding or other software)
         - Other
     validations:
       required: true
@@ -29,7 +32,7 @@ body:
     id: location
     attributes:
       label: Where it is
-      description: Section, heading, line number or file path.
+      description: Section, heading, line number or file path; for an implementation, the part of it involved.
       placeholder: "Section 4.2, Version and Message Type"
     validations:
       required: true
@@ -38,10 +41,16 @@ body:
     id: problem
     attributes:
       label: What is wrong
-      description: Quote or describe the passage, and say what is wrong with it.
-      placeholder: "Quote the wording first, then the problem with it."
+      description: Quote the passage for a document, or describe what happened for an implementation, and say what is wrong with it.
+      placeholder: "Quote the wording or the trace, then the problem with it."
     validations:
       required: true
+
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation details
+      description: "For an implementation problem only: the implementation's name and version, the specification revision it implements, the transport binding in use, and whether you believe it follows the published specification."
 
   - type: textarea
     id: expected
@@ -66,6 +75,6 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: I have searched the existing issues and discussions for this problem
+        - label: I have searched the existing issues, pull requests and discussions for this problem
           required: true
-        - label: This report is against the current version of the document
+        - label: This report is against the current published revision
