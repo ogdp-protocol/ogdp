@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ogdp.org/schemas/spec-list.schema.json",
+  "title": "OGDP product-type spec-list entry",
+  "description": "One product-type entry of the OGDP registry: the (M-ID, T-ID) pair with its capability table. Normative for meaning and descriptive for bytes. Formats name programming data types: fixed-width integers per ISO/IEC 9899 exact-width intN_t/uintN_t, floats per IEEE 754-2019 binary16/32/64, bool as one octet, text as UTF-8 (RFC 3629 / ISO/IEC 10646), struct as consumer-defined bytes. Units are UCUM codes (ucum.org/ucum, case-sensitive) under the ISO 80000-1:2022 quantity and unit model. All multi-octet values are big-endian.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manufacturer", "type", "name", "status", "capabilities"],
+  "properties": {
+    "manufacturer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65534,
+      "description": "The manufacturer identifier (M-ID), 16 bits. 0x0001-0xFEFF are registered values issued by pull request; 0xFF00-0xFFFE are the unregistered range, which never yields an OGDP Compliant product; 0x0000 is the wildcard and is never a device value; 0xFFFF is reserved. An entry may therefore carry a value from 1 (0x0001) to 65534 (0xFFFE) inclusive."
+    },
+    "type": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535,
+      "description": "The product type identifier (T-ID), 16 bits, 0x0001-0xFFFF. It belongs to the manufacturer, is shared by every unit of the product and is never shared between different products. 0x0000 is the wildcard and is never a value."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Human-readable product name, for authors, consumers and diagnostics."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Human description of the product, for controllers, tooltips and diagnostics."
+    },
+    "doc_url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "description": "Optional link to specialist documentation only: data validation rules, detailed byte layouts for struct payloads, and signing key material and verification rules. Everything needed to understand and decode the declared capabilities belongs in the entry itself, not only at doc_url."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated"],
+      "description": "Allocation is permanent: nothing is ever reallocated. A withdrawn type keeps its entry with status deprecated and stays addressable forever, so a saved rule or log row naming it never points at something else. Keep the capability table in place on a deprecated entry."
+    },
+    "capabilities": {
+      "type": "array",
+      "description": "The product's capability table. Zero capabilities is valid: a device may expose no capability of its own, the protocol capabilities 0x0000-0x0002 being implicit on every device and never listed. The protocol bounds only the payload size (65,535 bytes).",
+      "items": { "$ref": "#/$defs/capability" }
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "direction", "format"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 65535,
+          "description": "The capability identifier (16 bits). 0x0010-0xFFFF belong to the manufacturer. 0x0000-0x000F are reserved for the protocol (0x0000 Re-announce, 0x0001 Assign address, 0x0002 Release address, 0x0003-0x000F reserved) and MUST NOT be defined in an entry. Identifiers must be unique within an entry and are never reused or given a new meaning."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Human label for the capability, for authors and diagnostics."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Human description of the capability - what it reports, accepts, or when it triggers - for controllers and UI tooltips."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["send", "receive", "both"],
+          "description": "Who may initiate it; descriptive only and never enforced."
+        },
+        "unicast_only": {
+          "type": "boolean",
+          "description": "True where a group-addressed request naming the capability must be ignored by the device."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "int8", "uint8", "int16", "uint16", "int32", "uint32",
+            "int64", "uint64", "float16", "float32", "float64",
+            "bool", "text", "struct"
+          ],
+          "description": "The programming data type a consumer should use to decode the payload. intN and uintN are fixed-width two's-complement signed and unsigned integers of N bits (ISO/IEC 9899 exact-width intN_t and uintN_t). float16, float32 and float64 are IEEE 754-2019 binary16, binary32 and binary64. bool is one octet: 0 false, 1 true. text is UTF-8 (RFC 3629 / ISO/IEC 10646). struct is consumer-defined bytes: the octets may be anything and only the manufacturer's documentation says more. All multi-octet values are big-endian (the protocol byte order)."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[!-~]+$",
+          "description": "A UCUM code (Unified Code for Units of Measure, ucum.org/ucum) in the case-sensitive form; the quantity and unit model follows ISO 80000-1:2022. Examples: m/s, J, Cel, %, and 1 for dimensionless values and counts. The pattern permits only printable ASCII without whitespace; full UCUM validity is checked by the validator, not by this pattern alone. Numeric formats only."
+        },
+        "scale": {
+          "type": "integer",
+          "description": "Power of ten to apply to the integer value, so 2 means the value is in hundredths. Integer formats only; use a floating-point format for values that are already real numbers."
+        },
+        "range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number" },
+          "description": "Valid bounds, for validation and display. Numeric formats only. Both bounds are written in the same scale as the value, lower bound first."
+        },
+        "enum": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^-?[0-9]+$" },
+          "additionalProperties": { "type": "string", "minLength": 1 },
+          "description": "Labels for discrete integer values: a map from integer value to label. Integer formats only, optional. An enumeration is an integer format with an enum map; label every value the capability can produce. Keys are written as quoted decimal integer strings (e.g. \"0\": \"Velocity\"), never as bare YAML integers."
+        },
+        "max_hz": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The highest rate the device will deliver, in hertz. Streams only; permitted for any payload format."
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "The epoch and unit of the 48-bit value, and optionally its resolution. A device MUST NOT set the TIMESTAMP flag unless its type's entry declares the epoch and unit; permitted only where the capability's frames can carry the flag and the device actually sets it."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["format"],
+            "not": {
+              "properties": {
+                "format": {
+                  "enum": [
+                    "int8", "uint8", "int16", "uint16", "int32", "uint32",
+                    "int64", "uint64", "float16", "float32", "float64"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": false,
+              "scale": false,
+              "range": false,
+              "enum": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["format"],
+            "not": {
+              "properties": {
+                "format": {
+                  "enum": [
+                    "int8", "uint8", "int16", "uint16", "int32", "uint32",
+                    "int64", "uint64"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scale": false,
+              "enum": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

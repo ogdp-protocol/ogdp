@@ -1,0 +1,21 @@
+# Northwind Devices Legacy Adapter L1 - withdrawn product.
+#
+# Allocation is permanent and nothing is ever reallocated: a withdrawn
+# type keeps its entry with status deprecated and stays addressable
+# forever, so a saved rule or log row naming it never points at
+# something else. The capability table stays in place unchanged.
+# yaml-language-server: $schema=../../../../schema/spec-list.schema.json
+manufacturer: 0x1A2B
+type: 0x0003
+name: Legacy Adapter L1
+description: >
+  Retired adapter that bridged an older wired bus to OGDP; kept in the
+  registry so saved logs and rules stay interpretable.
+doc_url: https://northwind.example/ogdp/legacy-adapter-l1
+status: deprecated
+capabilities:
+  - id: 0x0010
+    name: Firmware version
+    description: The adapter's firmware version string.
+    direction: send
+    format: text

@@ -1,0 +1,28 @@
+# Prototype Sensor Board - an UNREGISTERED device's spec list.
+#
+# The M-ID 0xFF12 lies in the unregistered range (0xFF00-0xFFFE), which
+# the protocol reserves for unregistered devices. Such a device is
+# never OGDP Compliant: the claim belongs exclusively to products whose
+# (M-ID, T-ID) pair is entered in the OGDP registry, and the registry's
+# admission rules decide what it accepts. This file shows the shape of
+# a spec list for local and prototype work, where the device is
+# uninterpreted until a consumer imports this file.
+# yaml-language-server: $schema=../../schema/spec-list.schema.json
+manufacturer: 0xFF12
+type: 0x0001
+name: Prototype Sensor Board
+description: >
+  Hand-built temperature logger for bench work; the pair below is
+  invented for the prototype and never registered.
+doc_url: https://example.org/prototype-board
+status: active
+capabilities:
+  - id: 0x0010
+    name: Board temperature
+    description: Temperature measured by the board's own sensor, as a
+      fixed-point decimal in hundredths of a degree.
+    direction: send
+    format: int16
+    unit: Cel
+    scale: 2
+    range: [-40.00, 125.00]

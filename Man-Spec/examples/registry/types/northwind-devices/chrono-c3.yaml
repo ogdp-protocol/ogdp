@@ -1,0 +1,111 @@
+# Northwind Devices Chrono C3 - chrono / shot computer.
+# Type ID 0x0001 is an example value; a real manufacturer picks its own
+# T-IDs within 0x0001-0xFFFF. This entry demonstrates a representative
+# set of payload formats (uint8, uint16, int16, float32, bool, text,
+# struct), the enum map on an integer format, UCUM units, scale, range,
+# max_hz, timestamp, unicast_only and the optional description field.
+# yaml-language-server: $schema=../../../../schema/spec-list.schema.json
+manufacturer: 0x1A2B
+type: 0x0001
+name: Chrono C3
+description: >
+  Chronograph for small arms and airguns: measures shot velocity and
+  energy, streams live readings and records shot history.
+doc_url: https://northwind.example/ogdp/chrono-c3
+status: active
+capabilities:
+  # 0x0010 - fixed-point decimal: integer format plus scale.
+  - id: 0x0010
+    name: Shot velocity
+    description: Velocity of the most recent shot, in metres per second.
+    direction: send
+    format: uint16
+    unit: m/s
+    scale: 2
+    range: [0.00, 250.00]
+
+  # 0x0011 - a real-valued quantity carried directly as an IEEE 754
+  # float: no scale field.
+  - id: 0x0011
+    name: Shot energy
+    description: Muzzle energy of the most recent shot, in joules.
+    direction: send
+    format: float32
+    unit: J
+    range: [0.00, 50.00]
+
+  # 0x0012 - a percentage as a plain unsigned integer.
+  - id: 0x0012
+    name: Battery level
+    description: Remaining battery charge, 0 empty to 100 full.
+    direction: send
+    format: uint8
+    unit: "%"
+    range: [0, 100]
+
+  # 0x0013 - an enumeration: an integer format with an enum map whose
+  # keys are quoted decimal integer strings.
+  - id: 0x0013
+    name: Measurement mode
+    description: The quantity live readings and shot records report.
+    direction: both
+    format: uint8
+    enum:
+      "0": Velocity
+      "1": Energy
+      "2": Rate of fire
+
+  # 0x0014 - a stream: max_hz states the highest rate delivered.
+  - id: 0x0014
+    name: Live velocity
+    description: Continuous velocity readings while a stream is open.
+    direction: send
+    format: uint16
+    unit: m/s
+    scale: 2
+    range: [0.00, 250.00]
+    max_hz: 100
+
+  # 0x0015 - struct payload whose frames carry the TIMESTAMP flag:
+  # the entry must declare the epoch and unit of the 48-bit value.
+  - id: 0x0015
+    name: Shot record
+    description: One recorded shot; velocity, energy and mode at the
+      time it was fired.
+    direction: send
+    format: struct
+    timestamp: "Unix epoch, milliseconds; resolution 1 ms"
+
+  # 0x0016 - a command: the engine initiates it, and it is unsafe
+  # group-wide, so a group-addressed request naming it is ignored.
+  - id: 0x0016
+    name: Calibrate
+    description: Runs the calibration routine; takes several seconds
+      and must be sent to one device at a time.
+    direction: receive
+    unicast_only: true
+    format: struct
+
+  # 0x0017 - text payload, UTF-8.
+  - id: 0x0017
+    name: Device label
+    description: The user-assigned label shown by the device display.
+    direction: both
+    format: text
+
+  # 0x0018 - a boolean: one octet, 0 false and 1 true.
+  - id: 0x0018
+    name: Chrono armed
+    description: Whether the device accepts and records new shots.
+    direction: both
+    format: bool
+
+  # 0x0019 - a signed integer in UCUM Celsius code (Cel, not degC).
+  - id: 0x0019
+    name: Board temperature
+    description: Temperature of the sensor board itself.
+    direction: send
+    format: int16
+    unit: Cel
+    scale: 2
+    range: [-40.00, 85.00]

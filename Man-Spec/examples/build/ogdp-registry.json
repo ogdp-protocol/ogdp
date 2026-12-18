@@ -1,0 +1,215 @@
+{
+  "format": "ogdp-registry",
+  "format_version": 1,
+  "organisations": [
+    {
+      "doc_url": "https://northwind.example/ogdp",
+      "manufacturer": 6699,
+      "name": "Northwind Devices"
+    }
+  ],
+  "types": [
+    {
+      "capabilities": [
+        {
+          "description": "Velocity of the most recent shot, in metres per second.",
+          "direction": "send",
+          "format": "uint16",
+          "id": 16,
+          "name": "Shot velocity",
+          "range": [
+            0.0,
+            250.0
+          ],
+          "scale": 2,
+          "unit": "m/s"
+        },
+        {
+          "description": "Muzzle energy of the most recent shot, in joules.",
+          "direction": "send",
+          "format": "float32",
+          "id": 17,
+          "name": "Shot energy",
+          "range": [
+            0.0,
+            50.0
+          ],
+          "unit": "J"
+        },
+        {
+          "description": "Remaining battery charge, 0 empty to 100 full.",
+          "direction": "send",
+          "format": "uint8",
+          "id": 18,
+          "name": "Battery level",
+          "range": [
+            0,
+            100
+          ],
+          "unit": "%"
+        },
+        {
+          "description": "The quantity live readings and shot records report.",
+          "direction": "both",
+          "enum": {
+            "0": "Velocity",
+            "1": "Energy",
+            "2": "Rate of fire"
+          },
+          "format": "uint8",
+          "id": 19,
+          "name": "Measurement mode"
+        },
+        {
+          "description": "Continuous velocity readings while a stream is open.",
+          "direction": "send",
+          "format": "uint16",
+          "id": 20,
+          "max_hz": 100,
+          "name": "Live velocity",
+          "range": [
+            0.0,
+            250.0
+          ],
+          "scale": 2,
+          "unit": "m/s"
+        },
+        {
+          "description": "One recorded shot; velocity, energy and mode at the time it was fired.",
+          "direction": "send",
+          "format": "struct",
+          "id": 21,
+          "name": "Shot record",
+          "timestamp": "Unix epoch, milliseconds; resolution 1 ms"
+        },
+        {
+          "description": "Runs the calibration routine; takes several seconds and must be sent to one device at a time.",
+          "direction": "receive",
+          "format": "struct",
+          "id": 22,
+          "name": "Calibrate",
+          "unicast_only": true
+        },
+        {
+          "description": "The user-assigned label shown by the device display.",
+          "direction": "both",
+          "format": "text",
+          "id": 23,
+          "name": "Device label"
+        },
+        {
+          "description": "Whether the device accepts and records new shots.",
+          "direction": "both",
+          "format": "bool",
+          "id": 24,
+          "name": "Chrono armed"
+        },
+        {
+          "description": "Temperature of the sensor board itself.",
+          "direction": "send",
+          "format": "int16",
+          "id": 25,
+          "name": "Board temperature",
+          "range": [
+            -40.0,
+            85.0
+          ],
+          "scale": 2,
+          "unit": "Cel"
+        }
+      ],
+      "description": "Chronograph for small arms and airguns: measures shot velocity and energy, streams live readings and records shot history.\n",
+      "doc_url": "https://northwind.example/ogdp/chrono-c3",
+      "manufacturer": 6699,
+      "name": "Chrono C3",
+      "status": "active",
+      "type": 1
+    },
+    {
+      "capabilities": [
+        {
+          "description": "The zone of the target that registered the hit.",
+          "direction": "send",
+          "enum": {
+            "0": "No zone",
+            "1": "Head",
+            "2": "Torso",
+            "3": "Arm",
+            "4": "Leg"
+          },
+          "format": "uint8",
+          "id": 16,
+          "name": "Hit zone"
+        },
+        {
+          "description": "Number of hits the sensor has registered since boot.",
+          "direction": "send",
+          "format": "uint16",
+          "id": 17,
+          "name": "Hits registered",
+          "range": [
+            0,
+            65535
+          ],
+          "unit": "1"
+        },
+        {
+          "description": "Damage the target can still take, 0 destroyed to 100 undamaged.",
+          "direction": "send",
+          "format": "uint8",
+          "id": 18,
+          "name": "Health remaining",
+          "range": [
+            0,
+            100
+          ],
+          "unit": "%"
+        },
+        {
+          "description": "One recorded hit; the zone struck and the sensor's state at the moment of impact.",
+          "direction": "send",
+          "format": "struct",
+          "id": 19,
+          "name": "Hit event",
+          "timestamp": "Milliseconds since boot; resolution 1 ms"
+        },
+        {
+          "description": "Impact strength required to register a hit, 0 most sensitive to 100 least.",
+          "direction": "both",
+          "format": "uint8",
+          "id": 20,
+          "name": "Sensitivity",
+          "range": [
+            0,
+            100
+          ],
+          "unicast_only": true,
+          "unit": "%"
+        }
+      ],
+      "description": "Impact sensor for reactive targets: reports the zone struck, the number of hits taken and the damage state of the target.\n",
+      "doc_url": "https://northwind.example/ogdp/hit-sensor-h2",
+      "manufacturer": 6699,
+      "name": "Hit Sensor H2",
+      "status": "active",
+      "type": 2
+    },
+    {
+      "capabilities": [
+        {
+          "description": "The adapter's firmware version string.",
+          "direction": "send",
+          "format": "text",
+          "id": 16,
+          "name": "Firmware version"
+        }
+      ],
+      "description": "Retired adapter that bridged an older wired bus to OGDP; kept in the registry so saved logs and rules stay interpretable.\n",
+      "doc_url": "https://northwind.example/ogdp/legacy-adapter-l1",
+      "manufacturer": 6699,
+      "name": "Legacy Adapter L1",
+      "status": "deprecated",
+      "type": 3
+    }
+  ]
+}

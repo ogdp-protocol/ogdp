@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ogdp.org/schemas/organisation.schema.json",
+  "title": "OGDP registry organisation file",
+  "description": "The one-per-organisation file of the OGDP registry, naming the manufacturer and its documentation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manufacturer", "name"],
+  "properties": {
+    "manufacturer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65534,
+      "description": "The manufacturer identifier (M-ID), 16 bits. 0x0001-0xFEFF are registered values issued by pull request; 0xFF00-0xFFFE are the unregistered range, which never yields an OGDP Compliant product; 0x0000 is the wildcard and is never a device value; 0xFFFF is reserved. An entry may therefore carry a value from 1 (0x0001) to 65534 (0xFFFE) inclusive."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "The organisation's display name, for authors, consumers and diagnostics."
+    },
+    "doc_url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "description": "Optional organisation website or documentation page."
+    }
+  }
+}

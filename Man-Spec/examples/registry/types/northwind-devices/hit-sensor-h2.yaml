@@ -1,0 +1,63 @@
+# Northwind Devices Hit Sensor H2 - target hit sensor.
+# Type ID 0x0002 is an example value. Demonstrates an enum map on a
+# uint8, UCUM unity (1) for a count, a percentage, a timestamped
+# struct and unicast_only.
+# yaml-language-server: $schema=../../../../schema/spec-list.schema.json
+manufacturer: 0x1A2B
+type: 0x0002
+name: Hit Sensor H2
+description: >
+  Impact sensor for reactive targets: reports the zone struck, the
+  number of hits taken and the damage state of the target.
+doc_url: https://northwind.example/ogdp/hit-sensor-h2
+status: active
+capabilities:
+  - id: 0x0010
+    name: Hit zone
+    description: The zone of the target that registered the hit.
+    direction: send
+    format: uint8
+    enum:
+      "0": No zone
+      "1": Head
+      "2": Torso
+      "3": Arm
+      "4": Leg
+
+  - id: 0x0011
+    name: Hits registered
+    description: Number of hits the sensor has registered since boot.
+    direction: send
+    format: uint16
+    unit: "1"
+    range: [0, 65535]
+
+  - id: 0x0012
+    name: Health remaining
+    description: Damage the target can still take, 0 destroyed to
+      100 undamaged.
+    direction: send
+    format: uint8
+    unit: "%"
+    range: [0, 100]
+
+  # Hit event frames carry the TIMESTAMP flag, so the entry declares
+  # the epoch and unit of the 48-bit value.
+  - id: 0x0013
+    name: Hit event
+    description: One recorded hit; the zone struck and the sensor's
+      state at the moment of impact.
+    direction: send
+    format: struct
+    timestamp: "Milliseconds since boot; resolution 1 ms"
+
+  # Sensitivity is set per device, never group-wide.
+  - id: 0x0014
+    name: Sensitivity
+    description: Impact strength required to register a hit, 0 most
+      sensitive to 100 least.
+    direction: both
+    format: uint8
+    unit: "%"
+    range: [0, 100]
+    unicast_only: true

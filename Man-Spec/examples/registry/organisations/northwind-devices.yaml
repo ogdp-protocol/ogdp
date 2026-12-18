@@ -1,0 +1,8 @@
+# Northwind Devices - organisation file for the OGDP registry.
+# One file per organisation. The M-ID shown here is an example ID from
+# the registered range (0x0001-0xFEFF); it does not identify a real
+# organisation.
+# yaml-language-server: $schema=../../../schema/organisation.schema.json
+manufacturer: 0x1A2B
+name: Northwind Devices
+doc_url: https://northwind.example/ogdp
