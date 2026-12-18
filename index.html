@@ -407,7 +407,8 @@
     /* ---------- Infographics ---------- */
     .figures {
       display: grid;
-      gap: 40px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 28px;
       margin-top: 34px;
     }
 
@@ -442,20 +443,23 @@
       padding-inline: 2px;
     }
 
+    /* The link shares the first line of the title, so a long title wraps in
+       the space left of it instead of pushing the link onto a line of its own. */
     .figure-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 2px 20px;
+      gap: 2px 16px;
     }
 
     .figure-title {
+      flex: 1 1 0;
+      min-width: 0;
       font-size: 1rem;
       font-weight: 650;
       line-height: 1.4;
       letter-spacing: -0.004em;
       color: #eef3f9;
+      text-wrap: balance;
     }
 
     .figure-desc {
@@ -487,6 +491,50 @@
 
     .figure-link:hover ~ .figure-cap .figure-open { color: #e2f2fd; }
     .figure-link:hover ~ .figure-cap .figure-open svg { transform: translate(2px, -2px); }
+
+    /* ---------- AI Disclaimer ---------- */
+    .disclaimer-list {
+      display: grid;
+      gap: 12px;
+      max-width: 43rem;
+      margin-top: 26px;
+    }
+
+    .disclaimer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 20px 15px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.022);
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .disclaimer-list li::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-top: 0.58em;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(102, 205, 246, 0.14);
+    }
+
+    .disclaimer-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .disclaimer-model {
+      font-weight: 600;
+      letter-spacing: -0.004em;
+      color: #eef3f9;
+    }
 
     /* ---------- Specifications ---------- */
     .spec-list {
@@ -644,6 +692,16 @@
     }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      .figures { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (min-width: 761px) {
+      /* Reserve two title lines so captions stay level across a row when
+         one title wraps and the one beside it does not. */
+      .figure-title { min-height: 2.8em; }
+    }
+
     @media (max-width: 640px) {
       .features {
         grid-template-columns: minmax(0, 1fr);
@@ -657,6 +715,8 @@
       .figures { gap: 32px; margin-top: 28px; }
       .figure-cap { margin-top: 14px; }
       .figure-head { gap: 4px 14px; }
+      .disclaimer-list { gap: 10px; margin-top: 24px; }
+      .disclaimer-list li { gap: 12px; padding: 13px 16px 13px 15px; }
     }
 
     @media (max-width: 480px) {
@@ -789,9 +849,10 @@
     <section class="section" id="overview" aria-labelledby="overview-title">
       <div class="wrap">
         <h2 id="overview-title">A simple overview</h2>
-        <p class="section-intro">The following diagrams summarise how OGDP frames, capabilities and messages fit together.</p>
+        <p class="section-intro">Eight specification infographics summarise how OGDP frames, capabilities, addressing and messages fit together. Each opens full size in a new tab.</p>
 
         <div class="figures">
+          <!-- 1 · Anatomy of an OGDP Frame -->
           <figure class="figure">
             <a class="figure-link" href="OGDP_Infographic_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Anatomy of an OGDP Frame infographic full size (opens in a new tab)" title="Open the Anatomy of an OGDP Frame infographic full size">
               <img src="OGDP_Infographic_1.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: Anatomy of an OGDP Frame - a fixed 23-byte header, 48-bit address fields, and how a frame travels over each transport binding.">
@@ -805,19 +866,117 @@
             </figcaption>
           </figure>
 
+          <!-- 2 · Message types, capabilities and spec lists -->
           <figure class="figure">
-            <a class="figure-link" href="OGDP_Infographic_2.png" target="_blank" rel="noopener noreferrer" aria-label="Open the How Message IDs and Capabilities Work Together infographic full size (opens in a new tab)" title="Open the How Message IDs and Capabilities Work Together infographic full size">
-              <img src="OGDP_Infographic_2.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: How Message IDs and capabilities work together - boot and capability announcement, a data frame, request/response correlation and the manufacturer's spec list.">
+            <a class="figure-link" href="OGDP_Infographic_2.png" target="_blank" rel="noopener noreferrer" aria-label="Open the How Message Types, Capabilities and Spec Lists Fit Together infographic full size (opens in a new tab)" title="Open the How Message Types, Capabilities and Spec Lists Fit Together infographic full size">
+              <img src="OGDP_Infographic_2.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: How message types, capabilities and spec lists fit together - boot and capability announcement, a data frame, request/response correlation and the manufacturer's spec list.">
             </a>
             <figcaption class="figure-cap">
               <span class="figure-head">
-                <span class="figure-title">How Message IDs and Capabilities Work Together</span>
+                <span class="figure-title">How Message Types, Capabilities and Spec Lists Fit Together</span>
                 <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
               </span>
               <span class="figure-desc">From boot and capability announcement to data frames, request/response correlation and the manufacturer's spec list.</span>
             </figcaption>
           </figure>
+
+          <!-- 3 · Addressing -->
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_3_Addressing.png" target="_blank" rel="noopener noreferrer" aria-label="Open the OGDP Addressing: Who Hears What infographic full size (opens in a new tab)" title="Open the OGDP Addressing: Who Hears What infographic full size">
+              <img src="OGDP_Infographic_3_Addressing.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: OGDP addressing - what a 48-bit M-ID, T-ID and D-ID destination reaches, group addressing rules, matching, and temporary controller-assigned addresses.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">OGDP Addressing: Who Hears What</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">How an M-ID | T-ID | D-ID address reaches one device or a set, with wildcard matching and temporary controller-assigned addresses.</span>
+            </figcaption>
+          </figure>
+
+          <!-- 4 · Streams -->
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_4_Streams.png" target="_blank" rel="noopener noreferrer" aria-label="Open the OGDP Streams: Continuous Values at an Agreed Rate infographic full size (opens in a new tab)" title="Open the OGDP Streams: Continuous Values at an Agreed Rate infographic full size">
+              <img src="OGDP_Infographic_4_Streams.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: OGDP streams - stream open, response, data and close, best-effort rates, reopening and data boundaries, plus when to use a request or transfer instead.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">OGDP Streams: Continuous Values at an Agreed Rate</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">The stream lifecycle from open to close, best-effort rates, reopening, and the alternatives when every value must arrive.</span>
+            </figcaption>
+          </figure>
+
+          <!-- 5 · Transfers -->
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_5_Transfers.png" target="_blank" rel="noopener noreferrer" aria-label="Open the OGDP Transfers: Atomic Backlog Delivery infographic full size (opens in a new tab)" title="Open the OGDP Transfers: Atomic Backlog Delivery infographic full size">
+              <img src="OGDP_Infographic_5_Transfers.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: OGDP transfers - the Begin, Data, End and Abort phases, atomic completion, failure and resume, memory limits and CRC32 corruption checking.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">OGDP Transfers: Atomic Backlog Delivery</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">The four transfer phases, atomic completion, failure and resume, limits and timeouts, and what the CRC32 checks.</span>
+            </figcaption>
+          </figure>
+
+          <!-- 6 · Reliability -->
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_6_Reliability.png" target="_blank" rel="noopener noreferrer" aria-label="Open the OGDP Reliability Without a Handshake infographic full size (opens in a new tab)" title="Open the OGDP Reliability Without a Handshake infographic full size">
+              <img src="OGDP_Infographic_6_Reliability.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: OGDP reliability - the 8-bit sequence and 32-frame window, acknowledgement and retransmission, correlation matching replies to requests, and error code meanings.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">OGDP Reliability Without a Handshake</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">Sequence numbers and the 32-frame window, acknowledgements and retransmission, correlation, and the error codes.</span>
+            </figcaption>
+          </figure>
+
+          <!-- 7 · Conformance and the registry -->
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_7_Registry.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Conformance and OGDP Compliant infographic full size (opens in a new tab)" title="Open the Conformance and OGDP Compliant infographic full size">
+              <img src="OGDP_Infographic_7_Registry.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: Conformance and OGDP Compliant - what device, engine, binding and relay roles must do, the difference between conformance and the OGDP Compliant claim, and the registry pipeline.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">Conformance and OGDP Compliant</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">What each role must do, conformance versus the OGDP Compliant mark, and how the registry and spec lists are built.</span>
+            </figcaption>
+          </figure>
+
+          <!-- 8 · Security and the binding -->
+          <figure class="figure">
+            <a class="figure-link" href="OGDP_Infographic_8_Security.png" target="_blank" rel="noopener noreferrer" aria-label="Open the What OGDP Leaves to the Binding infographic full size (opens in a new tab)" title="Open the What OGDP Leaves to the Binding infographic full size">
+              <img src="OGDP_Infographic_8_Security.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographic: What OGDP leaves to the binding - integrity, authentication, confidentiality and authorisation, what OGDP deliberately does not provide, binding guarantees and risk guidance for implementers.">
+            </a>
+            <figcaption class="figure-cap">
+              <span class="figure-head">
+                <span class="figure-title">What OGDP Leaves to the Binding</span>
+                <span class="figure-open" aria-hidden="true">Open full size <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 16.5 16.5 7.5"/><path d="M9 7.5h7.5V15"/></svg></span>
+              </span>
+              <span class="figure-desc">Integrity, authentication, confidentiality and authorisation: what the transport binding provides and what each binding guarantees.</span>
+            </figcaption>
+          </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai-disclaimer" aria-labelledby="ai-disclaimer-title">
+      <div class="wrap">
+        <h2 id="ai-disclaimer-title">AI Disclaimer</h2>
+        <p class="section-intro">Limited use of AI tools were used to assist with creating the OGDP protocol and Github repository. The following models were used for the given reasons:</p>
+
+        <ul class="disclaimer-list">
+          <li><span class="disclaimer-body"><span class="disclaimer-model">GPT-6 Luna</span> - Limited technical discussion and review of proposed protocol.  Approx. 2/3rds of suggestions rejected.  All changes and decisions were made and documented by a human.</span></li>
+          <li><span class="disclaimer-body"><span class="disclaimer-model">DeepSeek V4.1 Flash</span> - Generation of initial Github templates; these have been further refined by a human.  This model was also used to generate this index.html file from a markdown template created by a human.</span></li>
+          <li><span class="disclaimer-body"><span class="disclaimer-model">Claude Haikua 5.5</span> - Independent model used to test if AI would generate a sensible and working implementation from the specification.  The output was the infographics included on the page above.</span></li>
+        </ul>
       </div>
     </section>
 
