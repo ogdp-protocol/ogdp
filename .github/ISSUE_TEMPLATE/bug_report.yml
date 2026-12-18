@@ -8,7 +8,7 @@ body:
       value: |
         This form covers defects in the OGDP specification and its supporting material, and problems with an implementation of the protocol. A defect may be something the draft states wrongly or that can be read two ways, a contradiction between sections, a schema that rejects a valid example, a broken link or a tool that misbehaves. For an implementation, say what happened, what you expected, and whether you believe it follows the published specification.
 
-        Do not open a public issue for a security vulnerability. Contact the maintainers privately first, and publish only what has been agreed - see [CONTRIBUTING.md](https://github.com/ogdp-protocol/ogdp/blob/main/CONTRIBUTING.md). Whatever you post, redact secrets, keys, credentials and personal data from traces and logs first.
+        Security vulnerabilities are reported here too: open a new Bug report with the relevant details, as [SECURITY.md](https://github.com/ogdp-protocol/ogdp/blob/main/SECURITY.md) describes. Whatever you post, redact secrets, keys, credentials and personal data from traces and logs first.
 
         Questions and early ideas belong in [Discussions](https://github.com/ogdp-protocol/ogdp/discussions).
 

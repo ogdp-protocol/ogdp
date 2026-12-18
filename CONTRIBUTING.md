@@ -50,7 +50,7 @@ Use the same issue tracker. Include:
 
 Please also say whether you believe your implementation follows the published specification or not. That single sentence decides where the work goes: a bug in an implementation is usually fixed in the implementation, while behaviour the specification permits but makes awkward becomes a specification feedback item. If you are not sure which it is, describe what you observed and let the discussion sort it out.
 
-If the problem includes a genuine security vulnerability, do not open a public issue. Contact the maintainers privately first (for example through their GitHub profiles), agree on handling, and publish only what has been agreed.
+If the problem includes a genuine security vulnerability, report it through the public GitHub issue tracker by opening a new Bug report with the relevant details (see [SECURITY.md](SECURITY.md)).
 
 ## Proposing changes to the protocol
 
