@@ -1,0 +1,83 @@
+name: Feature request
+description: A change or addition proposed for the OGDP protocol or its documentation.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a change or addition to OGDP here: a clarification, a compatible addition, an incompatible change, or a tooling and schema change. Describe the problem first, then the proposal.
+
+        Early ideas and open questions belong in [Discussions](https://github.com/ogdp-protocol/ogdp/discussions).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem it solves
+      description: What you are trying to do, and where the protocol or documentation falls short today.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: The new behaviour or addition, naming the sections, message types, capability identifiers or other parts it would affect, if known.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Kind of change
+      description: "Compatible additions - a new capability, a new use of a capability range, a new extended message type - keep the version field unchanged. An incompatible change needs a new protocol version."
+      options:
+        - Clarification or documentation change
+        - Compatible addition to the protocol
+        - Incompatible change to the protocol
+        - Tooling or schema change
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which parts it touches
+      multiple: true
+      options:
+        - Frame format or message types
+        - Capabilities, streams or transfers
+        - Reliability or ordering
+        - Transport bindings
+        - Registry, spec list or schemas
+        - Security or conformance
+        - Documentation
+        - Not sure
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Alternatives you considered, or the workaround you use today.
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A frame, exchange or payload sketch showing the proposal in use.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links, related sections or background.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have searched the existing issues and discussions for a similar proposal
+          required: true
+        - label: I am willing to help draft the specification text or implement the change

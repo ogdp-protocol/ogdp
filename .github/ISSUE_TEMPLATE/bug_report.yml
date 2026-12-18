@@ -1,0 +1,71 @@
+name: Bug report
+description: A defect in the OGDP specification, its supporting documents, schemas, tools or website.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for defects in the OGDP specification and its supporting material: something the draft states wrongly or that can be read two ways, a contradiction between sections, a schema that rejects a valid example, a broken link or a tool that misbehaves.
+
+        Questions and early ideas belong in [Discussions](https://github.com/ogdp-protocol/ogdp/discussions).
+
+  - type: dropdown
+    id: document
+    attributes:
+      label: Which part
+      description: Document, folder or page the problem is in.
+      options:
+        - Protocol draft (draft-ogdp-protocol-0.1.md)
+        - Overview (README.md)
+        - Manufacturer guide (Man-Spec/README.md)
+        - Schemas and tools (Man-Spec/schema and Man-Spec/tools)
+        - Website (index.html)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where it is
+      description: Section, heading, line number or file path.
+      placeholder: "Section 4.2, Version and Message Type"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote or describe the passage, and say what is wrong with it.
+      placeholder: "Quote the wording first, then the problem with it."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say
+      description: The corrected wording, or the behaviour you expected.
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A frame, test vector, exchange or implementation detail that shows the problem.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links, screenshots or related sections.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have searched the existing issues and discussions for this problem
+          required: true
+        - label: This report is against the current version of the document

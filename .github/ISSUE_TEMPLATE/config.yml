@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: OGDP Discussions
+    about: Questions about the protocol, early ideas and general discussion of the specification.
+    url: https://github.com/ogdp-protocol/ogdp/discussions
